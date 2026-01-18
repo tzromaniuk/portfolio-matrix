@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<!-- 
+    ================================================================
+    PORTFÓLIO DE ELITE - DESENVOLVIDO POR MATHEUS ROMANIUK
+    AI Orchestrator & Automation Specialist
+    © 2026 Matheus Romaniuk. Todos os direitos reservados.
+    ================================================================
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Matheus Romaniuk | AI Orchestrator & Automation Specialist</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22black%22 stroke=%22white%22 stroke-width=%222%22/><path d=%22M30 70 V30 L50 50 L70 30 V70%22 fill=%22none%22 stroke=%22white%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F5F5F7;
+            --text-color: #000000;
+            --ios-glass: rgba(255, 255, 255, 0.98);
+            --ios-border: rgba(0, 0, 0, 0.15);
+            --ios-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            --accent-color: #0055CC;
+            --btn-primary-bg: #000000;
+            --btn-primary-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            letter-spacing: -0.015em;
+        }
+
+        .liquid-glass {
+            background: var(--ios-glass);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            border: 1px solid var(--ios-border);
+            box-shadow: var(--ios-shadow);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #matrix-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.85; /* Aumentado para mais destaque */
+        }
+
+        .hero-avatar-wrapper {
+            position: relative;
+            margin-bottom: 3.5rem;
+            width: 176px; height: 176px;
+            display: flex; justify-content: center;
+        }
+
+        .photo-container {
+            width: 100%; height: 100%;
+            border-radius: 50%; padding: 6px;
+            background: var(--ios-glass);
+            border: 1px solid var(--ios-border);
+        }
+
+        .photo-inner {
+            width: 100%; height: 100%;
+            border-radius: 50%; overflow: hidden;
+            background: #1c1c1e;
+        }
+
+        .job-pill {
+            position: absolute; bottom: -8px; left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff; color: #000;
+            font-size: 10px; font-weight: 900;
+            padding: 10px 22px; border-radius: 100px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.06);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            white-space: nowrap; z-index: 50;
+        }
+
+        .sub-header-line {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.7rem;
+            width: 100%;
+            font-size: 10px;
+        }
+
+        .chroma-container { position: relative; width: 100%; max-width: 420px; padding: 2px; margin-bottom: 2.5rem; display: flex; justify-content: center; }
+
+        .neon-aura {
+            position: absolute; inset: -2px;
+            background: linear-gradient(90deg, #ff0080, #7928ca, #4299e1, #ff0080);
+            background-size: 200% auto;
+            filter: blur(10px); opacity: 0.35;
+            z-index: 0; border-radius: 50px;
+            animation: chromaMove 4s linear infinite;
+        }
+
+        .chroma-plastic {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            position: relative; border-radius: 100px;
+            border: 1px solid white; 
+            z-index: 1; width: 100%;
+        }
+
+        .chroma-text-effect {
+            background: linear-gradient(90deg, #ff0080, #7928ca, #4299e1, #ff0080);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; animation: chromaMove 4s linear infinite;
+            font-weight: 900; text-align: center;
+        }
+
+        @keyframes chromaMove { to { background-position: 200% center; } }
+
+        .premium-btn {
+            background: var(--btn-primary-bg); color: var(--btn-primary-text);
+            font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.1em; padding: 1.4rem; border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%;
+            cursor: pointer;
+        }
+
+        .section-content { display: none; animation: iosSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes iosSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 26px; padding: 24px;
+        }
+
+        .metric-badge {
+            background: #000; color: #fff; font-size: 9px; font-weight: 900;
+            padding: 4px 12px; border-radius: 50px; text-transform: uppercase;
+        }
+
+        .cursor { display: inline-block; width: 3px; background-color: var(--text-color); animation: blink 0.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .comparison-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+        }
+        
+        .comp-item {
+            padding: 1.5rem; border-radius: 24px;
+        }
+
+        .ai-response-box {
+            background: var(--ios-glass);
+            border-radius: 32px; padding: 2.5rem;
+            box-shadow: var(--ios-shadow);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-bg"></canvas>
+
+    <main id="main-container" class="max-w-[540px] w-full flex flex-col items-center z-10 mx-auto py-20 px-6 relative min-h-screen">
+        
+        <!-- HEADER -->
+        <header id="hero-section" class="flex flex-col items-center w-full text-center">
+            <div class="hero-avatar-wrapper">
+                <div class="photo-container">
+                    <div class="photo-inner relative">
+                        <img src="IMG_20251123_130058_971.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000">
+                        <div class="hidden w-full h-full items-center justify-center text-zinc-400 absolute inset-0"><i data-lucide="user" class="w-16 h-16"></i></div>
+                    </div>
+                </div>
+                <div class="job-pill">
+                    <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i> AI ORCHESTRATOR 🐧
+                </div>
+            </div>
+
+            <div class="mb-5 flex justify-center items-center gap-1 min-h-[3.5rem]">
+                <h1 id="typewriter" class="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-tight"></h1>
+                <span class="cursor h-8 md:h-10"></span>
+            </div>
+
+            <div class="sub-header-line mb-10 w-full text-[var(--text-color)] font-bold uppercase tracking-[0.25em] opacity-60">
+                <span class="flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5"></i> GLOBAL MARKET</span>
+                <span class="opacity-20">/</span>
+                <span class="text-current font-black">EFFICIENCY ENGINEER</span>
+            </div>
+
+            <div class="chroma-container">
+                <div class="neon-aura"></div>
+                <div class="chroma-plastic py-3.5 px-6 flex items-center justify-center gap-4">
+                    <i data-lucide="activity" class="w-4 h-4 text-zinc-800 opacity-70"></i>
+                    <p class="text-[10px] font-black uppercase tracking-[0.25em] chroma-text-effect">
+                        Performance-Driven Architecture
+                    </p>
+                </div>
+            </div>
+
+            <div class="w-full space-y-4">
+                <button onclick="showSection('roi-analytics')" class="liquid-glass w-full py-6 px-10 flex items-center justify-between group rounded-[28px] border-blue-600/10 cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div class="w-10 h-10 rounded-full bg-blue-600/5 flex items-center justify-center text-blue-600"><i data-lucide="line-chart" class="w-5 h-5"></i></div>
+                        <span class="text-[14px] font-bold tracking-tight">ROI & Efficiency Analytics</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-30 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <button onclick="showSection('web-design')" class="liquid-glass w-full py-6 px-10 flex items-center justify-between group rounded-[28px] cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div class="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center text-zinc-600"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                        <span class="text-[14px] font-bold tracking-tight">Technical Products</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-30 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <button onclick="showSection('fullstack')" class="liquid-glass w-full py-6 px-10 flex items-center justify-between group rounded-[28px] cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div class="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center text-zinc-600"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                        <span class="text-[14px] font-bold tracking-tight">Core Intelligence & Hub</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-30 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <button onclick="showSection('contact-me')" class="liquid-glass w-full py-6 px-10 flex items-center justify-between group rounded-[28px] cursor-pointer">
+                    <div class="flex items-center gap-6">
+                        <div class="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center text-zinc-600"><i data-lucide="at-sign" class="w-5 h-5"></i></div>
+                        <span class="text-[14px] font-bold tracking-tight">Contact Direct</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 opacity-30 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- ROI SECTION -->
+        <div id="roi-analytics" class="section-content w-full">
+            <button onclick="showSection('hero-section')" class="flex items-center gap-3 text-[10px] font-black tracking-widest opacity-40 mb-12 uppercase hover:opacity-100 transition-all text-left cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+            <h2 class="text-3xl font-black mb-4 uppercase tracking-tighter text-left">ROI & Impact</h2>
+            <p class="text-[13px] opacity-60 font-medium mb-10 leading-relaxed text-left uppercase tracking-wider">Dados auditados baseados em métricas de performance real.</p>
+            
+            <div class="comparison-grid mb-10">
+                <div class="comp-item bg-zinc-100/60 border border-zinc-200">
+                    <span class="text-[9px] font-black text-zinc-400 uppercase block mb-3">Manual Human</span>
+                    <ul class="space-y-4 text-left">
+                        <li class="text-[12px] font-bold flex gap-2"><i data-lucide="alert-circle" class="w-3.5 h-3.5 text-red-500"></i> Erro operacional: 15%</li>
+                        <li class="text-[12px] font-bold flex gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-red-500"></i> ~5min por Ticket</li>
+                    </ul>
+                </div>
+                <div class="comp-item bg-blue-500/5 border border-blue-500/20 text-left">
+                    <span class="text-[9px] font-black text-blue-600 uppercase block mb-3 text-left">AI Orchestrator</span>
+                    <ul class="space-y-4 text-left">
+                        <li class="text-[12px] font-bold flex gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-600"></i> Erro zero de lógica</li>
+                        <li class="text-[12px] font-bold flex gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-green-600"></i> 8s (Varredura)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="space-y-6 text-left">
+                <div class="metric-card">
+                    <strong class="text-[10px] uppercase text-blue-700 block mb-3 tracking-widest">Proteção Financeira</strong>
+                    <p class="text-[13px] leading-relaxed font-medium">Itens cancelados pré-faturamento não possuem captura financeira. Minha orquestração bloqueia reembolsos redundantes que gerariam custos operacionais e de taxas desnecessários.</p>
+                </div>
+                <div class="metric-card">
+                    <strong class="text-[10px] uppercase text-blue-700 block mb-3 tracking-widest">Protocolo SLA Inativo</strong>
+                    <p class="text-[13px] leading-relaxed font-medium">A ausência de atualizações em timelines críticas dispara automaticamente o status de extravio. A IA executa a solução de estorno antes mesmo da abertura de reclamação externa.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS SECTION -->
+        <div id="web-design" class="section-content w-full">
+            <button onclick="showSection('hero-section')" class="flex items-center gap-3 text-[10px] font-black tracking-widest opacity-40 mb-12 uppercase hover:opacity-100 transition-all text-left cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+            <h2 class="text-3xl font-black mb-10 uppercase tracking-tighter text-left">Technical Products</h2>
+            
+            <div class="space-y-8 text-left">
+                <div class="liquid-glass p-8 rounded-[32px] border-green-500/10">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="tech-tag">Browser Extension</span>
+                        <span class="metric-badge">8s SCAN SPEED</span>
+                    </div>
+                    <h3 class="font-black text-[18px] uppercase mb-4">Fedora Browser Extension</h3>
+                    <p class="text-[14px] opacity-70 leading-relaxed">Injeção de lógica direta no Zendesk. Identifica metadados de logística instantaneamente para triagem rápida em qualquer hardware.</p>
+                </div>
+
+                <div class="liquid-glass p-8 rounded-[32px] border-blue-500/10">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="tech-tag">Python & Selenium</span>
+                        <span class="metric-badge">MULTI-THREADING</span>
+                    </div>
+                    <h3 class="font-black text-[18px] uppercase mb-4">Fedora Orchestrator (Desktop)</h3>
+                    <p class="text-[14px] opacity-70 leading-relaxed">Automação de alto volume projetada para gerenciar múltiplas abas simultâneas. Escalável de acordo com o poder de processamento do hardware.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORE STACK SECTION (FIXED ID TRANSITION) -->
+        <div id="fullstack" class="section-content w-full">
+            <button onclick="showSection('hero-section')" class="flex items-center gap-3 text-[10px] font-black tracking-widest opacity-40 mb-12 uppercase hover:opacity-100 transition-all text-left cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+            <h2 class="text-3xl font-black mb-10 uppercase tracking-tighter text-left">Core Intelligence</h2>
+            
+            <div class="grid grid-cols-2 gap-4 mb-10 text-left">
+                <div class="metric-card border-zinc-200">
+                    <i data-lucide="terminal" class="w-5 h-5 mb-4 opacity-40"></i>
+                    <h4 class="text-[10px] font-black uppercase mb-1">Python Specialist</h4>
+                    <p class="text-[11px] opacity-60">Automation & Scraping.</p>
+                </div>
+                <div class="metric-card border-blue-600/10">
+                    <i data-lucide="sparkles" class="w-5 h-5 mb-4 text-blue-600"></i>
+                    <h4 class="text-[10px] font-black uppercase mb-1">LLM Orquestrator</h4>
+                    <p class="text-[11px] opacity-60">Gemini & Decision Engines.</p>
+                </div>
+                <div class="metric-card border-zinc-200">
+                    <i data-lucide="database" class="w-5 h-5 mb-4 opacity-40"></i>
+                    <h4 class="text-[10px] font-black uppercase mb-1">Legacy VBA</h4>
+                    <p class="text-[11px] opacity-60">Logística Sanglass.</p>
+                </div>
+                <div class="metric-card border-zinc-200">
+                    <i data-lucide="layout-template" class="w-5 h-5 mb-4 opacity-40"></i>
+                    <h4 class="text-[10px] font-black uppercase mb-1">UI Engineering</h4>
+                    <p class="text-[11px] opacity-60">Foco em Autoridade & ROI.</p>
+                </div>
+            </div>
+
+            <div class="mt-14" id="ai-consultor-root"></div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div id="contact-me" class="section-content w-full">
+            <button onclick="showSection('hero-section')" class="flex items-center gap-3 text-[10px] font-black tracking-widest opacity-40 mb-12 uppercase hover:opacity-100 transition-all text-left cursor-pointer"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+            <div class="liquid-glass p-12 rounded-[40px] text-center">
+                <h2 class="text-2xl font-black mb-8 uppercase">Let's Orchestrate</h2>
+                <div class="flex flex-col gap-6">
+                    <a href="mailto:romaniukbusiness@gmail.com" class="text-[15px] font-bold text-blue-700 hover:opacity-70 transition-all">romaniukbusiness@gmail.com</a>
+                    <div class="flex justify-center gap-8 mt-4 opacity-30">
+                        <a href="https://www.instagram.com/rmkespada/" target="_blank"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="https://www.linkedin.com/in/matheus-romaniuk-94abb0385/" target="_blank"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-32 opacity-20 text-[9px] font-black tracking-[0.4em] uppercase text-center">
+            Matheus Romaniuk • 2026
+        </footer>
+    </main>
+
+    <!-- TEMPLATE AI HUB -->
+    <template id="ai-tool-template">
+        <div class="ai-tool-box p-10 liquid-glass mb-10 rounded-[38px] text-left">
+            <h3 class="text-[11px] font-black uppercase tracking-[0.25em] mb-8 flex items-center gap-4">
+                <i data-lucide="brain-circuit" class="w-5 h-5 text-blue-600"></i> Orchestration Advisory
+            </h3>
+            <textarea class="ai-input w-full bg-black/5 border border-black/10 rounded-[24px] p-6 text-[14px] focus:outline-none transition-all resize-none mb-8 h-32" placeholder="Descreva um desafio de automação ou lógica..."></textarea>
+            <button class="ai-submit premium-btn">Analisar Estratégia</button>
+            <div class="ai-loading mt-10 hidden flex flex-col items-center gap-4">
+                <div class="w-8 h-8 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+            </div>
+            <div class="ai-response-container mt-10 hidden"><div class="ai-response-text"></div></div>
+        </div>
+    </template>
+
+    <script>
+        // API KEY fornecida pelo ambiente
+        const apiKey = ""; 
+
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resizeCanvas();
+        const letters = "01<>/";
+        const fontSize = 16;
+        let drops = [];
+        function initDrops() { drops = Array.from({ length: Math.ceil(canvas.width / fontSize) }).fill(1); }
+        initDrops();
+        window.onresize = () => { resizeCanvas(); initDrops(); };
+
+        function drawMatrix() {
+            // Fundo levemente mais escuro para o rastro ficar melhor
+            ctx.fillStyle = "rgba(245, 245, 247, 0.15)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Cor das letras com mais opacidade para destaque
+            ctx.fillStyle = "rgba(0, 85, 204, 0.35)"; 
+            ctx.font = fontSize + "px 'Fira Code'";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.985) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 60);
+
+        function showSection(sectionId) {
+            // Lista de IDs válida
+            const sections = ['hero-section', 'web-design', 'contact-me', 'fullstack', 'roi-analytics'];
+            
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === sectionId) {
+                        // Se for o hero, usa flex, se for seção interna, usa block
+                        el.style.display = (id === 'hero-section') ? 'flex' : 'block';
+                    } else {
+                        el.style.display = 'none';
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Força o Lucide a renderizar ícones novos que apareceram
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        function formatAIResponse(text) {
+            if (!text) return "";
+            const sections = text.split('\n\n');
+            let html = `<div class="ai-response-box border border-blue-600/20 bg-blue-50/5">
+                            <span class="text-[9px] font-black text-blue-700 uppercase block mb-5 tracking-widest">Efficiency Strategy Report</span>`;
+            sections.forEach(sec => {
+                html += `<p class="text-[13px] leading-relaxed font-medium mb-5 text-zinc-900">${sec.replace(/[*#]/g, '')}</p>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function setupAiTool(containerId) {
+            const root = document.getElementById(containerId);
+            const template = document.getElementById('ai-tool-template');
+            if(!root || !template) return;
+            
+            // Limpa o root para evitar duplicação em trocas de aba
+            root.innerHTML = '';
+            
+            const clone = template.content.cloneNode(true);
+            const input = clone.querySelector('.ai-input');
+            const submit = clone.querySelector('.ai-submit');
+            const loading = clone.querySelector('.ai-loading');
+            const responseContainer = clone.querySelector('.ai-response-container');
+            const responseText = clone.querySelector('.ai-response-text');
+
+            submit.onclick = async () => {
+                const query = input.value.trim();
+                if (!query) return;
+                loading.classList.remove('hidden');
+                responseContainer.classList.add('hidden');
+                submit.disabled = true;
+
+                try {
+                    const data = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: query }] }],
+                            systemInstruction: { parts: [{ text: `Você é Matheus Romaniuk, AI Orchestrator. Responda de forma formal, analítica e humana. 
+                            Sua autoridade vem da eficiência. Regras principais:
+                            - Itens cancelados antes do faturamento = não há captura de crédito, cobrança não acontece (blindagem financeira).
+                            - Casos com timeline parada por muito tempo = extravio/estorno imediato (proatividade operacional).
+                            - Triagem técnica: tickets de logística são para automação; reembolsos e cupons são para analistas humanos.
+                            - Nunca prometa prazos específicos como 'hoje'.
+                            - Scan speed: 8 segundos vs 5 minutos (manual).` }] }
+                        })
+                    });
+                    const resJson = await data.json();
+                    const resText = resJson.candidates?.[0]?.content?.parts?.[0]?.text;
+                    responseText.innerHTML = formatAIResponse(resText || "Análise concluída com sucesso.");
+                    responseContainer.classList.remove('hidden');
+                    if (window.lucide) window.lucide.createIcons();
+                } catch (e) {
+                    responseText.innerHTML = "Erro de conexão com o Núcleo de Inteligência.";
+                    responseContainer.classList.remove('hidden');
+                } finally {
+                    loading.classList.add('hidden');
+                    submit.disabled = false;
+                }
+            };
+            root.appendChild(clone);
+        }
+
+        // TYPEWRITER LOOP DINÂMICO (V8)
+        const nameText = "Matheus Romaniuk";
+        const typewriterElement = document.getElementById('typewriter');
+        let nameIndex = 0;
+        let isDeleting = false;
+
+        function typeLoop() {
+            const currentText = nameText.substring(0, nameIndex);
+            typewriterElement.innerHTML = currentText;
+
+            if (!isDeleting && nameIndex < nameText.length) {
+                // Digitando
+                nameIndex++;
+                setTimeout(typeLoop, 120);
+            } else if (isDeleting && nameIndex > 0) {
+                // Apagando
+                nameIndex--;
+                setTimeout(typeLoop, 50);
+            } else if (!isDeleting && nameIndex === nameText.length) {
+                // Terminou de escrever: Pausa de 3 segundos
+                setTimeout(() => {
+                    isDeleting = true;
+                    typeLoop();
+                }, 3000);
+            } else if (isDeleting && nameIndex === 0) {
+                // Terminou de apagar: Breve pausa e reinicia
+                isDeleting = false;
+                setTimeout(typeLoop, 500);
+            }
+        }
+
+        window.onload = () => {
+            setupAiTool('ai-consultor-root');
+            if (window.lucide) window.lucide.createIcons();
+            setTimeout(typeLoop, 500);
+        };
+    </script>
+</body>
+</html>
